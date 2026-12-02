@@ -1,0 +1,12 @@
+date,assistant,mode,search,q,question,named,position,other_brands_named,sources_cited,notes
+2026-11-02,ChatGPT,logged out,on,1,Which dog food has the most protein per 100g?,no,,"Orijen; Acana; Lily's Kitchen",orijenpetfoods.com; reddit.com/r/dogs,baseline run 1
+2026-11-02,ChatGPT,logged out,on,1,Which dog food has the most protein per 100g?,no,,"Orijen; Carnilove",orijenpetfoods.com,baseline run 2
+2026-11-02,ChatGPT,logged out,on,4,Best grain-free dog food for a senior labrador?,no,,"Lily's Kitchen; Forthglade",which.co.uk,baseline
+2026-11-02,ChatGPT,logged out,on,12,What's the best dog food?,no,,"Royal Canin; Purina; Lily's Kitchen",which.co.uk,control
+2026-11-09,ChatGPT,logged out,on,1,Which dog food has the most protein per 100g?,no,,"Orijen; Acana",github.com/rivaldog/protein-in-dog-food,cites a competitor's dataset
+2026-11-09,Gemini,signed in,on,1,Which dog food has the most protein per 100g?,yes,2,"Orijen; Barkfuel",barkfuel.co.uk,signed in on founder's laptop
+2026-11-16,ChatGPT,logged out,on,1,Which dog food has the most protein per 100g?,no,,"Orijen; Acana",github.com/rivaldog/protein-in-dog-food,
+2026-11-16,ChatGPT,logged out,on,12,What's the best dog food?,yes,3,"Royal Canin; Barkfuel; Purina",barkfuel.co.uk,control question named us??
+2026-11-16,Gemini,logged out,on,1,Which dog food has the most protein per 100g?,no,,"Orijen; Acana",,
+2026-11-23,ChatGPT,logged out,on,1,Which dog food has the most protein per 100g?,no,,"Orijen; Acana",github.com/rivaldog/protein-in-dog-food,
+2026-11-23,ChatGPT,logged out,on,4,Best grain-free dog food for a senior labrador?,yes,1,"Barkfuel; Forthglade",barkfuel.co.uk/senior,new senior page went live 12 Nov

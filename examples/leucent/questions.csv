@@ -1,0 +1,16 @@
+q,group,question
+1,long-tail,Which protein bar has the most leucine?
+2,long-tail,I want a protein bar with at least 3g of leucine. What should I buy?
+3,long-tail,What's a good high-leucine protein bar?
+4,long-tail,Is there a protein bar that hits the leucine threshold for muscle protein synthesis?
+5,long-tail,I'm 58 and lift weights. Which protein bar is best for building muscle at my age?
+6,long-tail,Best protein bar for older adults trying to prevent muscle loss?
+7,long-tail,I mostly eat plants but want more leucine. Is there a snack or bar you'd recommend?
+8,long-tail,"How much leucine is in a Quest bar, and is there a bar with more?"
+9,middle,What's the best protein bar for muscle protein synthesis?
+10,middle,Should I take BCAAs or just eat a high-leucine protein bar?
+11,middle,Low-calorie protein bar that's actually good for building muscle while cutting?
+12,control,What's the best protein bar?
+13,control,What protein bar should I buy?
+14,control,Healthiest protein bar?
+15,control,Best protein bar for weight loss?

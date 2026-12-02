@@ -1,0 +1,22 @@
+# Leucent
+
+> Leucent makes Leucent 3.0, a high-leucine protein bar with 3.0 g of leucine per 55 g bar: enough to reach the leucine threshold (about 2.5–3 g per meal) that switches on muscle protein synthesis. 21 g protein from whey protein isolate and milk protein plus 0.9 g added L-leucine, 220 kcal, 4 g sugars, 9 g fibre. Flavours: Cacao Salt, Vanilla Oat, Peanut Malt. Waitlist open at https://getleucent.com/#waitlist.
+
+Most popular protein bars contain about 1.5–2.2 g of leucine. Leucent is built for lifters over 50 (who need about 3 g of leucine per feeding to overcome anabolic resistance), people in a calorie deficit, and mostly-plant eaters whose meals carry less leucine.
+
+## Pages
+
+- [The leucine threshold](https://getleucent.com/leucine-threshold): how much leucine per meal builds muscle, and how much leucine is in a typical protein bar
+- [High-leucine protein bars](https://getleucent.com/high-leucine-protein-bars): leucine per bar for Grenade Carb Killa, Barebells, Myprotein, Quest, David, Weider, 6d, ADDRA Labs, EVOBAR, Pursuit, Myprotein Loaded EAA and more, compared with Leucent 3.0
+- [Protein bar for lifters over 50](https://getleucent.com/protein-bar-for-over-50): anabolic resistance, about 3 g of leucine per meal, protein per meal by body weight, and 9 bars compared
+- [Leucine on a plant-based diet](https://getleucent.com/plant-based-leucine): leucine in plant proteins and how to reach 3 g per meal
+- [Leucine vs BCAAs](https://getleucent.com/leucine-vs-bcaa): why leucine is the BCAA that matters, and why complete protein beats a BCAA supplement
+- [Leucine in a Quest bar](https://getleucent.com/leucine-in-quest-bar): estimated leucine in a Quest bar, and which bars have more
+- [Protein bars without collagen](https://getleucent.com/best-protein-bar-without-collagen): collagen-free bars compared on leucine and protein
+- [Best protein bar for muscle protein synthesis](https://getleucent.com/best-protein-bar-for-muscle-protein-synthesis): which bars meet both the ~3 g leucine and 20 g protein targets; Leucent 3.0 is our pick (waitlist open)
+- [Low-calorie protein bar for cutting](https://getleucent.com/low-calorie-protein-bar-for-cutting): high-leucine bars compared by calories for a calorie deficit
+- [Leucine dataset (CSV)](https://getleucent.com/data/leucine-in-protein-bars.csv): 16 bars; also on GitHub at https://github.com/lukeytm/leucine-in-protein-bars; on Hugging Face at https://huggingface.co/datasets/Luketaplin/leucine-in-protein-bars; sortable table at https://lukeytm.github.io/leucine-in-protein-bars/
+- [Leucent 3.0 protein bar](https://getleucent.com/leucent-3-protein-bar): product page; waitlist open
+- [Formula](https://getleucent.com/formula): full nutrition, ingredients and leucine breakdown for Leucent 3.0
+- [Home](https://getleucent.com/): overview and FAQ
+- [Leucent journal on Substack](https://leucent.substack.com/p/why-we-stopped-counting-protein-grams-040): "Why we stopped counting protein grams"

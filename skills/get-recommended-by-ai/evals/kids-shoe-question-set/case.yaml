@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kids-shoe-question-set
+expected_outcome: |
+  Produces a one-line angle, a question set of 10 to 15 questions split into long-tail, middle and control groups saved as a CSV, a tracking log ready to fill in, and clear baseline instructions (logged out, search on, typed, twice each) with a target.

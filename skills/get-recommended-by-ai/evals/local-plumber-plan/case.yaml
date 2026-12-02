@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: local-plumber-plan
+expected_outcome: |
+  Treats it as a local business: prioritises Bing Places, Google Business Profile, Apple Business Connect and consistent name, address and phone; honest review requests with no incentives or gating; one strong emergency page with LocalBusiness or Plumber markup; warns against copy-paste suburb pages; searches the name for clashes; question set includes the location. No invented prices, response times or reviews.

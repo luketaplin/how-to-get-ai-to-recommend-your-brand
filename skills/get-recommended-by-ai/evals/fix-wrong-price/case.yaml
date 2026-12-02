@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fix-wrong-price
+expected_outcome: |
+  Uses the wrong-facts route: separates live-search answers from training data, starts by logging which URLs the assistants cite, keeps the old pricing URL and states the new and old price with dates, updates structured data and app store listings, drafts correction requests to third-party sites, and sets a weekly check on the stated price. Invents nothing about Pennywise.

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /checkout/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /

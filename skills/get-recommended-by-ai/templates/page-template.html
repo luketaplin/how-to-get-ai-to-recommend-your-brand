@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Every [bracket] is a placeholder. Run scripts/check_site.py on this file before publishing: it flags any left. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 1. Title is the question, in the words people type -->
+<title>Best [category] for [person]: [figure] compared | Your Brand</title>
+<!-- Under about 155 characters, with your number in it -->
+<meta name="description" content="[Short answer with your number]. [N] [category] compared on [figure], with sources.">
+<link rel="canonical" href="https://yourbrand.com/best-category-for-person">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is the best [category] for [person]?",
+     "acceptedAnswer": {"@type": "Answer", "text": "[Same words as the visible answer below.]"}},
+    {"@type": "Question", "name": "How much [figure] does [person] need?",
+     "acceptedAnswer": {"@type": "Answer", "text": "[Same words as the visible answer below.]"}}
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>Best [category] for [person]</h1>
+
+  <!-- 2. Short answer first: products and numbers in two sentences -->
+  <p><strong>Short answer:</strong> [Choose a [category] with about [your number] and [second criterion].]
+  Our top pick for [person] is [Your Product], with [figure]. [Competitor A] ([figure]) and [Competitor B] ([figure]) also qualify.</p>
+
+  <!-- 3. Comparison table with a source and basis for every figure -->
+  <h2>[Category] for [person], compared</h2>
+  <table>
+    <thead><tr><th>Product</th><th>[Figure]</th><th>[Other fact]</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/product">Your Product</a></td><td>[your figure]</td><td>[fact]</td><td>Stated by us</td></tr>
+      <tr><td>Competitor A</td><td>[figure, or min to max]</td><td>[fact]</td><td><a href="https://brand-a.example/product" rel="nofollow">[Brand A, checked DD Mon YYYY]</a></td></tr>
+      <tr><td>Competitor B</td><td>[figure]</td><td>[fact]</td><td>[Our estimate from the label, checked DD Mon YYYY]</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 4. Bias note whenever you list yourself first -->
+  <p><em>We make [Your Product], so we're not neutral. Every figure above has a source; estimates are marked. Full data: <a href="/data/your-dataset.csv">CSV</a>, also on <a href="https://github.com/you/your-dataset">GitHub</a>.</em></p>
+
+  <!-- 5. FAQ: follow-up questions, matching the FAQPage markup word for word -->
+  <h2>Questions</h2>
+  <h3>What is the best [category] for [person]?</h3>
+  <p>[Same words as in the markup.]</p>
+  <h3>How much [figure] does [person] need?</h3>
+  <p>[Same words as in the markup.]</p>
+
+  <!-- 6. Links to every other question page and the product page -->
+  <nav>
+    <a href="/figure-in-competitor">How much [figure] is in [competitor]?</a> ·
+    <a href="/compare">All [N] [category] compared</a> ·
+    <a href="/product">[Your Product]: price and stock</a>
+  </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "get-recommended-by-ai",
+  "description": "Step-by-step playbook for getting a real product or brand named in AI answers (ChatGPT, Gemini, Copilot, Perplexity), with site checks, templates and honest guardrails.",
+  "version": "1.0.0",
+  "author": { "name": "Luke Taplin" },
+  "license": "MIT",
+  "keywords": ["geo", "aeo", "ai-search", "chatgpt", "llms-txt", "marketing"]
+}

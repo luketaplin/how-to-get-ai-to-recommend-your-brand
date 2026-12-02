@@ -1,0 +1,4 @@
+product,brand,figure_min,figure_max,basis,other_fact,source_url,checked_on,notes
+[Your Product],[Your Brand],[n],[n],Stated by brand (we make this product),[yes/no],https://yourbrand.com/product,[YYYY-MM-DD],We make this product
+[Competitor A],[Brand A],[n],[n],"Stated by brand, varies by flavour",[yes/no],https://brand-a.example/product,[YYYY-MM-DD],
+[Competitor B],[Brand B],[n],[n],Estimate,[yes/no],https://brand-b.example/product,[YYYY-MM-DD],[How you estimated it]

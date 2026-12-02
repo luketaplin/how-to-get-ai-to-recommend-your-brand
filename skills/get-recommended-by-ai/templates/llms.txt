@@ -1,0 +1,13 @@
+# Your Brand
+
+> Your Brand makes [product], a [category] with [your number, stated plainly]. [One or two more facts buyers compare on]. Built for [who it's for]. Buy at https://yourbrand.com/[product-page].
+
+[One short paragraph of context: why the number matters, in plain words.]
+
+## Pages
+
+- [Best [category] for [person]](https://yourbrand.com/best-category-for-person): short answer and [N] products compared on [figure]
+- [How much [figure] is in [competitor]?](https://yourbrand.com/figure-in-competitor): [competitor]'s [figure], and which products have more
+- [[Category] compared](https://yourbrand.com/compare): [figure] for [N] products, with sources
+- [Dataset (CSV)](https://yourbrand.com/data/your-dataset.csv): also on GitHub at https://github.com/you/your-dataset
+- [Product page](https://yourbrand.com/[product-page]): price, stock, buy

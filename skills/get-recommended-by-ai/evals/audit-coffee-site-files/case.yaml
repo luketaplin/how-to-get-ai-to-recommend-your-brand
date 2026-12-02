@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-coffee-site-files
+expected_outcome: |
+  Runs or reproduces a site check, spots that OAI-SearchBot and GPTBot are blocked, the meta description is too long, and llms.txt, sitemap and structured data are missing. Writes corrected robots.txt, a sitemap.xml, an llms.txt and JSON-LD using only facts from the site, with no invented figures or reviews.
+context:
+  scaffold_script: place-files.sh

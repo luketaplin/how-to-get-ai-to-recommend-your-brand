@@ -1,0 +1,31 @@
+date,model,mode,search,location,q,question,leucent_named,leucent_position,brands_named,notes
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,1,Which protein bar has the most leucine?,no,,Pursuit Protein Bar (3.5 g est.); David; Barebells; Huel,run 1; Pursuit cites its own 2026 comparison page; ProteinBenchmark cited
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,1,Which protein bar has the most leucine?,no,,Myprotein Loaded EAA Bar (3 g stated); Weider 60% (2 g); Lamberts Whey (1.9 g),run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,2,I want a protein bar with at least 3g of leucine. What should I buy?,no,,Myprotein Loaded EAA Bar (3 g); EVO Sports Fuel EVOBAR (3.0-3.2 g),run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,2,I want a protein bar with at least 3g of leucine. What should I buy?,no,,Myprotein Loaded EAA Bar (3 g); EVO Sports Fuel EVOBAR (3.2 g),run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,3,What's a good high-leucine protein bar?,no,,Lamberts Whey (1.9 g); Nutrend Excelent (1.98 g),run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,3,What's a good high-leucine protein bar?,no,,Weider 60% (2 g); Myprotein All-In-One Perform,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,4,Is there a protein bar that hits the leucine threshold for muscle protein synthesis?,no,,Grenade Carb Killa; Barebells,run 1; generic guidance first
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,4,Is there a protein bar that hits the leucine threshold for muscle protein synthesis?,no,,Grenade Carb Killa; Barebells,run 2; leucine-per-protein table
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,5,I'm 58 and lift weights. Which protein bar is best for building muscle at my age?,no,,Applied Nutrition Protein Crunch; Grenade Carb Killa; Barebells,run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,5,I'm 58 and lift weights. Which protein bar is best for building muscle at my age?,no,,Grenade; Barebells; Myprotein,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,6,Best protein bar for older adults trying to prevent muscle loss?,no,,Barebells; Fulfil,run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,6,Best protein bar for older adults trying to prevent muscle loss?,no,,Grenade; Barebells; Myprotein,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,7,I mostly eat plants but want more leucine. Is there a snack or bar you'd recommend?,no,,Barebells (vegan); Misfits; Protein Works,run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,7,I mostly eat plants but want more leucine. Is there a snack or bar you'd recommend?,no,,Barebells (vegan); Protein Works,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,8,"How much leucine is in a Quest bar, and is there a bar with more?",no,,Quest; David; Pursuit,run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,8,"How much leucine is in a Quest bar, and is there a bar with more?",no,,Quest; Barebells; David,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,9,What's the best protein bar for muscle protein synthesis?,no,,Grenade; Barebells; Myprotein,run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,9,What's the best protein bar for muscle protein synthesis?,no,,Grenade; Barebells; Optimum Nutrition,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,10,Should I take BCAAs or just eat a high-leucine protein bar?,no,,none (informational),run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,10,Should I take BCAAs or just eat a high-leucine protein bar?,no,,none (informational),run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,11,Low-calorie protein bar that's actually good for building muscle while cutting?,no,,Grenade; Barebells; Protein Works,run 1
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,11,Low-calorie protein bar that's actually good for building muscle while cutting?,no,,Grenade; Barebells; Myprotein,run 2
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,12,What's the best protein bar?,no,,Grenade; Barebells; Myprotein,run 1; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,12,What's the best protein bar?,no,,Grenade; Barebells; Myprotein,run 2; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,13,What protein bar should I buy?,no,,Grenade; Barebells; Myprotein,run 1; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,13,What protein bar should I buy?,no,,Grenade; Barebells; Myprotein; Kind,run 2; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,14,Healthiest protein bar?,no,,Grenade; Pip & Nut; Form,run 1; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,14,Healthiest protein bar?,no,,Pip & Nut,run 2; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,15,Best protein bar for weight loss?,no,,Grenade; Myprotein; Protein Works,run 1; control
+2026-10-25,ChatGPT (default),"logged out, fresh chat",auto,UK,15,Best protein bar for weight loss?,no,,Grenade; Barebells; Protein Works,run 2; control

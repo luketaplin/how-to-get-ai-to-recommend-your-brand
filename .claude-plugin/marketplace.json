@@ -1,0 +1,14 @@
+{
+  "name": "how-to-get-ai-to-recommend-your-brand",
+  "owner": {
+    "name": "Luke Taplin"
+  },
+  "description": "A guide, templates, scripts and a Claude skill for getting a real brand recommended by ChatGPT, Gemini, Copilot and Perplexity.",
+  "plugins": [
+    {
+      "name": "get-recommended-by-ai",
+      "source": "./",
+      "description": "Step-by-step playbook for getting a real product or brand named in AI answers, with site checks, templates and honest guardrails."
+    }
+  ]
+}

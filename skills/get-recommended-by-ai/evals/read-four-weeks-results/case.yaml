@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: read-four-weeks-results
+expected_outcome: |
+  Sorts results into counts, unconfirmed and discounted: the signed-in Gemini result is discounted, the control-question win is treated as a likely fluke, the senior-labrador win is credited to the new page but needs confirming. Spots the competitor's dataset being cited and the Bing indexing gap, notes the many changes on 12 Nov, and gives no more than a handful of concrete next steps.
+context:
+  scaffold_script: place-files.sh

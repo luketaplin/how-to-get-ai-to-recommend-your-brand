@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+guide/source/guide.html
+guide/source/bg/
+guide/source/pagecount.txt
+skills/*/evals/results/
+*-workspace/
+.env*
