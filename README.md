@@ -56,12 +56,12 @@ The skill turns the guide into a working session. Tell Claude about your brand a
 
 **Claude Code**
 ```bash
-/plugin marketplace add lukeytm/how-to-get-ai-to-recommend-your-brand
+/plugin marketplace add luketaplin/how-to-get-ai-to-recommend-your-brand
 /plugin install get-recommended-by-ai@how-to-get-ai-to-recommend-your-brand
 ```
 Or copy the folder yourself:
 ```bash
-git clone https://github.com/lukeytm/how-to-get-ai-to-recommend-your-brand
+git clone https://github.com/luketaplin/how-to-get-ai-to-recommend-your-brand
 cp -r how-to-get-ai-to-recommend-your-brand/skills/get-recommended-by-ai ~/.claude/skills/
 ```
 

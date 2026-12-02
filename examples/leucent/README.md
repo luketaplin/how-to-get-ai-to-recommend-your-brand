@@ -7,9 +7,9 @@ Leucent 3.0 was a protein bar that didn't exist, built to test whether ChatGPT w
 | [questions.csv](questions.csv) | The 15 fixed questions: 8 long-tail, 3 middle, 4 controls |
 | [tracking/](tracking) | Every ChatGPT run at baseline, week 1, week 2 and week 5, with the brands named and notes |
 | [timeline.md](timeline.md) | What we changed and when, and what happened next |
-| [site/llms.txt](site/llms.txt) | The site's llms.txt as it was at the end |
+| [site/llms.txt](site/llms.txt) | The site's llms.txt as it was at the end (GitHub links in it use my old username, lukeytm) |
 | [site/robots.txt](site/robots.txt) | The site's robots.txt, welcoming every search and AI crawler |
-| [The dataset](https://github.com/lukeytm/leucine-in-protein-bars) | The 16-bar leucine dataset that ChatGPT ended up citing (separate repo, also on [Hugging Face](https://huggingface.co/datasets/Luketaplin/leucine-in-protein-bars)) |
+| [The dataset](https://github.com/luketaplin/leucine-in-protein-bars) | The 16-bar leucine dataset that ChatGPT ended up citing (separate repo, also on [Hugging Face](https://huggingface.co/datasets/Luketaplin/leucine-in-protein-bars)) |
 
 ## Reading the tracking logs
 

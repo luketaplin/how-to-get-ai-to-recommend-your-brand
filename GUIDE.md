@@ -170,7 +170,7 @@ Publish a sourced dataset on sites crawlers visit every day. This is what got us
 4. Publish on GitHub, turn on GitHub Pages for a sortable table, and upload the same CSV to Hugging Face.
 5. Link every copy to your site and to each other, and keep them identical.
 
-**How we did it.** A 16-bar dataset. Within ten days the GitHub copy ranked 3rd on Bing for "which protein bar has the most leucine" while our own page still wasn't crawled. On 20 November ChatGPT named Leucent, citing the dataset. See [leucine-in-protein-bars](https://github.com/lukeytm/leucine-in-protein-bars).
+**How we did it.** A 16-bar dataset. Within ten days the GitHub copy ranked 3rd on Bing for "which protein bar has the most leucine" while our own page still wasn't crawled. On 20 November ChatGPT named Leucent, citing the dataset. See [leucine-in-protein-bars](https://github.com/luketaplin/leucine-in-protein-bars).
 
 **Watch out.** Being the source isn't being the pick. Three other ChatGPT answers used our data to recommend other bars.
 
