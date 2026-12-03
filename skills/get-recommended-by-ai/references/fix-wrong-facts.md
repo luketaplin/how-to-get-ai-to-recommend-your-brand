@@ -28,3 +28,11 @@ If the assistant describes a different company with your name, the fix is more d
 - Don't create fake "user" posts restating the right fact. The usual rules apply (SKILL.md, The lines).
 - Don't redirect or delete the old page. That throws away the URL engines trust and can leave the stale copies elsewhere as the only source.
 - Don't promise a date. Training-data answers can lag for a long time; say so up front.
+
+## When a competitor publishes a page about you
+"[Competitor] vs [you]" pages are common and assistants cite them.
+1. Read it and list every claim about you, with whether it's right, wrong or out of date, and your source.
+2. Check your own comparison page against theirs first. If yours is out of date about them, fix it before asking them to fix theirs.
+3. Publish your own facts clearly on your own site (the consistency audit helps), so there's a better source to cite.
+4. Send a short, factual correction request for anything wrong, with sources. No threats; keep it to facts.
+5. Don't respond with a page that attacks them. A sourced, dated, fair comparison with a "we're not neutral" note does more.

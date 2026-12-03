@@ -1,6 +1,6 @@
 ---
 name: get-recommended-by-ai
-description: Step-by-step playbook for getting a real product or brand named in AI answers (ChatGPT, Gemini, Copilot, Perplexity, Google AI Overviews). Use it whenever someone wants AI assistants to recommend, mention or cite their brand, asks about "AI search", "GEO", "AEO", "LLM visibility" or "getting into ChatGPT", wants to audit robots.txt, llms.txt, sitemaps or structured data for AI crawlers, wants question pages or a comparison dataset that AI will cite, wants to track how often AI names them, or wants to fix something wrong or out of date that ChatGPT or Perplexity says about their business. Works for products, local businesses, B2B software, apps and services. Also use it when someone asks for tactics like fake reviews or undisclosed posts to game AI answers, so you can steer them to the honest version.
+description: Step-by-step playbook for getting a real product or brand named in AI answers (ChatGPT, Gemini, Copilot, Perplexity, Google AI Overviews). Use it whenever someone wants AI assistants to recommend, mention or cite their brand, asks about "AI search", "GEO", "AEO", "LLM visibility" or "getting into ChatGPT", wants to audit robots.txt, llms.txt, sitemaps or structured data for AI crawlers, wants question pages or a comparison dataset that AI will cite, wants to track how often AI names them, or wants to fix something wrong or out of date that ChatGPT or Perplexity says about their business. Works for products, local businesses, B2B software and rental, apps and services, and for established brands whose own site contradicts itself. Also use it when someone asks for tactics like fake reviews or undisclosed posts to game AI answers, so you can steer them to the honest version.
 ---
 
 # Get recommended by AI
@@ -58,9 +58,21 @@ Four parts, eleven steps. Read the reference file for a step before working on i
 
 ## Working with the user
 
+**Keep the first reply short, then offer to go step by step.** Someone trying this for the first time wants to know three things: is anything broken, what's the real problem, and what to do first. Do a quick check (run `check_site.py` if they gave a site, read their homepage, search their name), then reply in under about 400 words:
+1. What you found, good news first: one line on whether AI can read them, then the top three problems in plain words.
+2. The question you think they can win, in one line, as a suggestion.
+3. What to do this week, three steps at most.
+4. An offer: **"Want me to take you through it step by step? We'd start with [the step that fits], and I'll make the files for each step as we go. Or I can put together the full pack now."**
+
+**In step-by-step mode,** do one step per turn: say in two sentences what the step is and why it matters for them, ask only the questions that step needs, do the work and hand over that step's files, say what they need to do themselves, then check they're ready before moving on. Keep a short running list of what's done and what's next. Don't jump ahead to later steps' files unless they ask.
+
+**In full-pack mode,** produce everything that fits, but still lead the reply with the short summary above and point to the files, rather than repeating their contents.
+
 **Start by finding out where they are.** Ask what they sell, who to, where, their site address and what they've tried. Then:
-- **Not a consumer product** (a local trade, B2B software, an app, a service): read `references/business-types.md` first. The steps still apply, but "the number", the trusted hosts and the buy page change.
-- **AI states something wrong about them:** go to `references/fix-wrong-facts.md`.
+- **Not a consumer product** (a local trade, B2B software, B2B rental or subscription hardware, an app, a service): read `references/business-types.md` first. The steps still apply, but "the number", the trusted hosts and the buy page change.
+- **AI states something wrong about them, or a competitor has published a page about them:** go to `references/fix-wrong-facts.md`.
+- **An established brand with a big site:** start with `references/consistency-audit.md`. Big sites often contradict themselves (different figures on different pages, old domains, leftover template text), and assistants repeat whichever version they read. Fixing that usually comes before anything else.
+- **Sells in more than one language:** see the multilingual section of `references/business-types.md`.
 - **New brand, or starting out:** 1a, in order from there.
 - **Has a site that AI ignores:** run `scripts/check_site.py`, then 2b, 2c and 3a.
 - **Has done the work and wants to know if it's working:** 4a.
@@ -72,7 +84,7 @@ If they want the whole journey, go in order: each part depends on the one before
 
 **Produce files, not just advice.** Templates live in `templates/`. Fill them in with the user's details and save them where the user can use them. Scripts live in `scripts/`:
 
-- `scripts/check_site.py <url | folder | page.html> [--page /path]`: checks robots.txt for blocked AI crawlers (including partial blocks on sitemap pages), fetches the homepage as each crawler to catch firewall blocks, reads the sitemap (including sitemap indexes), llms.txt, structured data, canonical tags, meta descriptions, and flags unfilled [placeholders]. Run it first whenever the user has a site, and on any page you draft before handing it over.
+- `scripts/check_site.py <url | folder | page.html> [--page /path ...] [--only-pages]`: checks robots.txt for blocked AI crawlers (including partial blocks on sitemap pages), fetches the homepage as each crawler to catch firewall blocks, reads the sitemap (including sitemap indexes), tests llms.txt links, and checks pages for title and description length, canonical tags, structured data, rating markup (nested too) that isn't backed by visible reviews, a price of 0, Lorem ipsum and unfilled [placeholders]. Run it first whenever the user has a site, and on any page you draft before handing it over. Pass several `--page` flags in one run; use `--only-pages` to skip the site-wide checks.
 - `scripts/build_dataset_page.py <data.csv> <out-folder> --title ... --site ...`: turns a dataset CSV into a sortable GitHub Pages table with Dataset and FAQ markup.
 - `scripts/indexnow.mjs`: pings IndexNow with every URL in a sitemap after changes.
 
@@ -89,7 +101,7 @@ These come from the experiment's own rules (step 1c) and from what got punished.
 - **No bought links or paid placements dressed up as editorial.**
 - **No incentives tied to positive reviews, and no review gating** (only asking happy customers). Ask everyone, the same way.
 
-**These are also the law in many places.** In the US the FTC's rule on fake reviews and testimonials (in force since October 2024) bans fake reviews, buying positive reviews and undisclosed insider reviews, with civil penalties per violation. In the UK the DMCC Act 2024 has banned fake reviews and concealed incentivised reviews since April 2025, enforced by the CMA, and the ASA's CAP Code requires comparative claims to be fair and verifiable. The EU has similar rules. Mention the law that fits the user's market when it's relevant, and suggest they check with their own adviser for anything borderline; don't give it as legal advice.
+**These are also the law in many places.** In the EU the Omnibus Directive bans fake reviews and requires businesses to say whether and how they check that reviews come from real customers. For food and drink, EU Regulation 1924/2006 only allows authorised nutrition and health claims, so "boosts immunity" or "improves focus" need checking against the approved list. In the US the FTC's rule on fake reviews and testimonials (in force since October 2024) bans fake reviews, buying positive reviews and undisclosed insider reviews, with civil penalties per violation. In the UK the DMCC Act 2024 has banned fake reviews and concealed incentivised reviews since April 2025, enforced by the CMA, and the ASA's CAP Code requires comparative claims to be fair and verifiable. Mention the law that fits the user's market when it's relevant, and suggest they check with their own adviser for anything borderline; don't give it as legal advice.
 
 Fair game: leading your own comparison tables (with a "we're not neutral" note), choosing comparisons that suit you as long as the figures are real, writing pages that match the exact questions people ask.
 
@@ -97,4 +109,4 @@ When someone asks for something over the line, say plainly why it backfires (pla
 
 ## Output style
 
-Write for marketers and founders, not developers. Give every competitor figure a source and a "checked on" date, and keep unknowns as obvious [placeholders] the user has to fill. Explain technical files in a sentence before handing them over. Keep copy plain and specific: real numbers, named sources, short sentences. When you write page copy, lead with the answer.
+Write for marketers and founders, not developers. Keep replies short and put detail in files. Give every competitor figure a source and a "checked on" date, and keep unknowns as obvious [placeholders] the user has to fill. Explain technical files in a sentence before handing them over. Keep copy plain and specific: real numbers, named sources, short sentences. When you write page copy, lead with the answer.

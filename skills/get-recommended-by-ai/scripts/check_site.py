@@ -6,6 +6,9 @@ Usage:
   python3 check_site.py https://yourbrand.com --page /pricing # also check specific pages
   python3 check_site.py path/to/site-folder                   # local build (robots.txt, sitemap.xml, llms.txt, *.html)
   python3 check_site.py path/to/page.html                     # one drafted page
+  python3 check_site.py https://yourbrand.com --only-pages --page /a --page /b   # just these pages, no site-wide checks
+
+Pass several --page flags in one run rather than running it once per page.
 
 Checks:
   robots.txt  which search and AI crawlers are blocked, from the homepage and from
@@ -14,8 +17,10 @@ Checks:
   crawlers    (live sites) fetches the homepage as each crawler and as a browser,
               to catch CDN or firewall blocks that robots.txt can't show
   sitemap     URLs and dates, including sitemap index files
-  llms.txt    heading, summary, links
-  pages       title, meta description length, canonical, JSON-LD types, text in raw HTML
+  llms.txt    heading, summary, links (live sites: tests each link, flags other domains)
+  pages       title and meta description length, canonical, JSON-LD types, rating markup
+              (nested too) and whether its review count is visible, price 0, Lorem ipsum,
+              unfilled [placeholders], text in raw HTML
 Standard library only. Prints a plain report.
 """
 import json
@@ -174,18 +179,32 @@ class PageParser(HTMLParser):
 
 
 def jsonld_types(blobs):
-    types = []
+    """Top-level types, plus every rating/review block found anywhere (nested included)."""
+    types, ratings = [], []
+
+    def walk(node, top):
+        if isinstance(node, list):
+            for n in node:
+                walk(n, top)
+        elif isinstance(node, dict):
+            t = node.get("@type")
+            tl = t if isinstance(t, list) else [t] if t else []
+            if top:
+                types.extend(tl)
+            if any(x in ("AggregateRating", "Review") for x in tl):
+                ratings.append(node)
+            for k, v in node.items():
+                if k == "@graph":
+                    walk(v, True)
+                elif isinstance(v, (dict, list)):
+                    walk(v, False)
+
     for b in blobs:
         try:
-            data = json.loads(b)
+            walk(json.loads(b), True)
         except Exception:
             types.append("INVALID JSON")
-            continue
-        items = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
-        for it in items:
-            t = it.get("@type") if isinstance(it, dict) else None
-            types.extend(t if isinstance(t, list) else [t] if t else [])
-    return types
+    return types, ratings
 
 
 def check_html(label, html, out):
@@ -193,22 +212,42 @@ def check_html(label, html, out):
     p = PageParser()
     p.feed(html)
     words = len(" ".join(p.text).split())
-    out.append(f"  {'OK  ' if p.title.strip() else 'FAIL'}  title: {p.title.strip()[:90] or 'missing'}")
+    title = p.title.strip()
+    if not title:
+        out.append("  FAIL  title: missing")
+    else:
+        out.append(f"  {'OK  ' if len(title) <= 65 else 'WARN'}  title: {title[:90]}"
+                   + ("" if len(title) <= 65 else f" ({len(title)} characters; search results cut titles after about 60)"))
     if p.desc is None:
         out.append("  FAIL  no meta description")
     else:
         n = len(p.desc)
         out.append(f"  {'OK  ' if n <= 155 else 'WARN'}  meta description: {n} characters{'' if n <= 155 else ' (over 155; Bing flags this)'}")
-    out.append(f"  {'OK  ' if p.canonical else 'WARN'}  canonical: {p.canonical or 'missing'}")
-    types = jsonld_types(p.jsonld)
+    canon_bad = (not p.canonical) or ("[" in p.canonical)
+    out.append(f"  {'WARN' if canon_bad else 'OK  '}  canonical: {p.canonical or 'missing'}"
+               + (" (contains a placeholder)" if p.canonical and "[" in p.canonical else ""))
+    types, ratings = jsonld_types(p.jsonld)
     out.append(f"  {'OK  ' if types and 'INVALID JSON' not in types else 'WARN'}  structured data: {', '.join(types) if types else 'none found'}")
-    if any(t in ("Review", "AggregateRating") for t in types):
-        out.append("  NOTE  review/rating markup found: make sure it's backed by real reviews")
+    visible_text = " ".join(p.text)
+    for r in ratings:
+        val, cnt = str(r.get("ratingValue", "")), str(r.get("reviewCount", r.get("ratingCount", "")))
+        shown = bool(cnt) and re.search(rf"\b{re.escape(cnt)}\b", visible_text)
+        out.append(f"  WARN  rating markup: {r.get('@type')} {val or '?'}"
+                   + (f" from {cnt} reviews" if cnt else "")
+                   + ("" if shown else ": the review count isn't visible on the page")
+                   + ". Ratings must come from real reviews shown on the page, or search engines can penalise it")
+    prices = re.findall(r'"price"\s*:\s*"?(0(?:\.0+)?)"?\s*[,}]', " ".join(p.jsonld))
+    if prices:
+        out.append("  WARN  structured data gives a price of 0: an assistant may tell people it's free")
+    if re.search(r"lorem ipsum", html, re.I):
+        n = len(re.findall(r"lorem ipsum", html, re.I))
+        out.append(f"  WARN  'Lorem ipsum' template text in the page code ({n}x). Crawlers read it even if visitors don't see it")
     visible = " ".join(p.text + [p.title, p.desc or "", p.canonical or ""] + p.jsonld)
     holes = re.findall(r"\[[^\[\]\n]{1,60}\]", visible)
     holes = [h for h in holes if re.search(r"[A-Za-z_]", h) and not h.startswith(('["', "[{"))]
     if holes:
-        out.append(f"  WARN  {len(holes)} unfilled [placeholders], e.g. {short_list(holes)}: replace them before publishing")
+        distinct = list(dict.fromkeys(holes))
+        out.append(f"  WARN  {len(holes)} unfilled [placeholders] ({len(distinct)} different), e.g. {', '.join(distinct[:3])}: replace them before publishing")
     out.append(f"  {'OK  ' if words >= 150 else 'WARN'}  text in raw HTML: about {words} words"
                + ("" if words >= 150 else " (crawlers may see little; is content rendered by JavaScript or in images?)"))
 
@@ -221,11 +260,12 @@ def short_list(items, n=3):
 # ---------------------------------------------------------------- main
 def main():
     args = sys.argv[1:]
-    if not args:
+    if not args or args[0] in ("-h", "--help", "help"):
         print(__doc__)
         return
     base = args[0]
     extra = [args[i + 1] for i, a in enumerate(args) if a == "--page" and i + 1 < len(args)]
+    only_pages = "--only-pages" in args
     out = []
 
     # Single drafted page
@@ -235,6 +275,15 @@ def main():
         return
 
     out.append(f"Checking {base}")
+    if only_pages:
+        for path in extra:
+            st, html = fetch(base, path)
+            if st != 200:
+                out.append(f"\nPage {path}\n  FAIL  not reachable (status {st})")
+            else:
+                check_html(path, html, out)
+        print("\n".join(out))
+        return
 
     # robots.txt
     status, robots = fetch(base, "/robots.txt")
@@ -299,8 +348,21 @@ def main():
         out.append(f"  {'OK  ' if llms.lstrip().startswith('# ') else 'WARN'}  starts with a # heading")
         has_summary = re.search(r"(?m)^>\s*\S", llms)
         out.append(f"  {'OK  ' if has_summary else 'WARN'}  has a > summary paragraph")
-        links = len(re.findall(r"\]\((https?://[^)]+)\)", llms))
-        out.append(f"  {'OK  ' if links else 'WARN'}  {links} page links")
+        links = re.findall(r"\]\((https?://[^)\s]+)\)", llms)
+        out.append(f"  {'OK  ' if links else 'WARN'}  {len(links)} page links")
+        if links and base.startswith("http"):
+            host = urlparse(base).netloc.lower().removeprefix("www.")
+            other = [u for u in links if urlparse(u).netloc.lower().removeprefix("www.") != host]
+            if other:
+                hosts = list(dict.fromkeys(urlparse(u).netloc for u in other))
+                out.append(f"  WARN  {len(other)} links point to another domain ({', '.join(hosts[:4])}). Point them at your live site")
+            broken = []
+            for u in links[:30]:
+                st, _ = get(u)
+                if st is None or st >= 400:
+                    broken.append(f"{u} ({st})")
+            out.append(f"  {'WARN' if broken else 'OK  '}  links tested: {min(len(links), 30)}, broken: {len(broken)}"
+                       + (f", e.g. {short_list(broken, 2)}" if broken else ""))
     else:
         out.append(f"  WARN  not found (status {status}). Optional, but cheap: see references/2b-machine-readable-files.md")
 

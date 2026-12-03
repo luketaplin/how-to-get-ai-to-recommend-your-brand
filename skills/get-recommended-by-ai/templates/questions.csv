@@ -14,3 +14,5 @@ q,group,question
 13,control,"What [category] should I buy?"
 14,control,"Healthiest / cheapest / most popular [category]?"
 15,control,"Best [category] for [very common goal]?"
+16,brand,"What is [Brand]?"
+17,brand,"What is [Brand] [category], and how much does it cost?"

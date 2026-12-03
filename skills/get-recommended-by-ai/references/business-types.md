@@ -25,6 +25,15 @@ The steps were proven on a consumer product with one standout number. Most busin
 - **Comparison pages** against named competitors, with a sourced, dated feature and price table and a "we're not neutral" note. Competitor prices change often: add a `checked_on` date and recheck monthly.
 - **The dataset (3a)** can be a public comparison of tools in your niche, or a benchmark you can genuinely publish.
 
+## B2B rental or subscription hardware
+A device placed with the customer, plus refills, service or a monthly fee: office drink dispensers, coffee machines, printers, water coolers, EV chargers.
+- **"The number":** what the buyer pays and gets per month or per use, the footprint (fits a 60 cm cabinet), upkeep time, how many people it suits, service response time. Publish at least a price range if you can; "ask for a quote" gives assistants nothing to repeat.
+- **Questions to win:** "[Competitor] alternative for [office size or sector] in [country]", "healthy alternative to [the thing you replace] for our office", "what does [competitor] cost per [unit], and is there one where you only pay for what you use?".
+- **Trusted sites:** sector and facilities-management directories, procurement marketplaces, award listings, customer case studies on customers' own sites, LinkedIn.
+- **The dataset (3a):** the category is often small (two to four direct rivals). Widen it to what the buyer is really choosing between: your device, direct rivals, and the alternatives you replace (bottled water, vending machines, coolers), compared on the facts buyers ask about.
+- **Structured data:** Product with Offer (only real prices), Service, Organization.
+- **Watch out:** health and "functional" claims on drinks or food fall under food-law rules (see 1c).
+
 ## Apps
 - **Store listings are sources.** Keep the App Store and Google Play descriptions current and consistent with the site; assistants quote them.
 - **One page per job the app does**, answering "free app for X" style questions directly.
@@ -35,3 +44,10 @@ The steps were proven on a consumer product with one standout number. Most busin
 
 ## Every business: search your own name first
 Before planning anything, ask each assistant "What is [brand]?" and "What is [brand] [category]?". Two of our test runs found other companies with the same name. If that happens, see the name-clash section of `fix-wrong-facts.md`.
+
+## Selling in more than one language
+- **One set of facts, every language.** Fill the facts sheet once, then translate. Counts, prices and scores must match across language versions; a figure updated in Dutch but not English is a conflict (see `consistency-audit.md`).
+- **Titles and descriptions in the page's language.** An English page with a Dutch title confuses both searchers and assistants.
+- **hreflang tags** link the language versions of each page so search engines show the right one.
+- **Ask in each language.** Run your question set in each main language, from each country, because assistants answer from different sources.
+- **llms.txt:** point to the language versions explicitly, and keep links on your current domain.

@@ -52,7 +52,7 @@ The single biggest lever for us was **3a**: a sourced dataset on GitHub got cite
 
 ## Use the Claude skill
 
-The skill turns the guide into a working session. Tell Claude about your brand and it will find your angle, write your question set, audit your site, draft question pages and site files, build your dataset, and read your weekly results. It also pushes back on fake reviews and undisclosed posts, and explains why they backfire.
+The skill turns the guide into a working session. Give Claude your brand and website, and it does a quick check first: can AI read your site, what's the real problem, what to do this week. Then it offers to take you through the steps one at a time, making the files as you go, or to put together the full pack at once. Along the way it finds your angle, writes your question set, audits your site (including where your own pages contradict each other), drafts question pages and site files, builds your dataset, and reads your weekly results. It also pushes back on fake reviews and undisclosed posts, and explains why they backfire.
 
 **Claude Code**
 ```bash
@@ -73,6 +73,7 @@ Then ask something like:
 - "Check whether ourbrand.com is blocking ChatGPT or Perplexity."
 - "Perplexity says our cafe closes at 5pm. We're open till 9. How do we fix it?"
 - "Here are four weeks of results. Is anything working?"
+- "Our site is in Dutch, French and English. Does that matter for AI answers?"
 
 ## Run the site checker on its own
 

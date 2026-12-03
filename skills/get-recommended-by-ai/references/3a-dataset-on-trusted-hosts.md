@@ -10,6 +10,9 @@ A clean, useful table of facts about the whole category (not just the brand), wi
 ## Why it matters
 New domains are slow to get crawled and slow to be trusted. GitHub and Hugging Face aren't. A neutral-looking, well-sourced dataset is exactly the kind of page an assistant likes to cite, and it carries your figures alongside everyone else's.
 
+## Small categories
+If only two to four products really compete, a dataset of them looks thin and reads like an ad. Widen it to what the buyer is actually choosing between: the direct rivals plus the alternatives (for an office drinks dispenser: bottled water, vending machines, standard coolers), compared on the facts buyers ask about. Or publish a buyer's checklist with sourced figures for each option.
+
 ## The CSV
 One row per product. Columns that matter:
 - `product`, `brand`

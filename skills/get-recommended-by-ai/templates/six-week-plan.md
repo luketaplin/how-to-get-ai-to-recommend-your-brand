@@ -7,7 +7,7 @@ Weekly check day: [Monday]. Owner: [name].
 - [ ] Search our own name in two assistants; note any clashes
 - [ ] Fill in facts-sheet.md
 - [ ] Write the one-line angle with our number
-- [ ] Write 10 to 15 questions (questions.csv): about 8 long-tail, 3 middle, 4 controls
+- [ ] Write 10 to 15 questions (questions.csv): about 8 long-tail, 3 middle, 4 controls, plus 2 about our own name
 - [ ] Take the baseline: every question twice, logged out, search on, typed
 - [ ] Agree rules.md
 

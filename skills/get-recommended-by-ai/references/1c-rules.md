@@ -20,7 +20,8 @@ AI answers are easy to game in the short term, and it gets more tempting the clo
 Not legal advice; point the user to their own adviser for anything borderline.
 - **US:** the FTC's Trade Regulation Rule on consumer reviews and testimonials (in force October 2024) bans fake reviews, buying positive or negative reviews, undisclosed insider reviews and review suppression. Civil penalties apply per violation.
 - **UK:** the Digital Markets, Competition and Consumers Act 2024 made fake reviews and concealed incentivised reviews banned practices from April 2025, enforced by the CMA, which can fine directly. The ASA's CAP Code requires comparative claims to be fair, verifiable and not misleading.
-- **EU:** consumer protection rules ban fake reviews and require businesses to say how they check reviews are genuine.
+- **EU:** the Omnibus Directive (2019/2161) bans fake reviews and requires businesses to say whether and how they check that reviews come from real customers.
+- **Food and drink in the EU and UK:** Regulation (EC) 1924/2006 (retained in UK law) only allows authorised nutrition and health claims. Claims like "boosts immunity" or "improves focus" must match an approved claim and the amount in a serving.
 Comparison tables that put you first are fine if the figures are real, sourced and the bias is disclosed.
 
 ## How we did it
