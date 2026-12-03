@@ -16,12 +16,14 @@ AI answers change from run to run and day to day. Without fixed wording and a st
    - **Middle, about 3:** broader questions you might win.
    - **Controls, about 4:** the big generic questions you won't win. If you ever "win" these, something odd is going on (personalisation, a glitch).
 2. **Use a buyer's words.** Include chatty, personal ones: "I'm 58 and lift weights. Which protein bar is best for building muscle at my age?" People talk to assistants differently from how they type into Google.
-3. **Ask each one the same way:** logged out or in a temporary chat, web search on, typed in by hand (not pre-filled through a link), same wording copied from the list.
+3. **Ask each one the same way:** signed out in a private window (see below), web search on, typed in by hand (not pre-filled through a link), same wording copied from the list.
 4. **Ask each question twice.** Answers vary.
 5. **Log every run:** date, assistant, mode, question number, named (yes/no), position, other brands named, notes. Save a screenshot for anything interesting.
 6. **Set a target**, for example "named in 2 of our 8 long-tail questions within six weeks".
 
-Claude can't ask ChatGPT logged out on the user's behalf in most setups. Give the user the list, a log sheet and the exact method, then help them read the results.
+**Always signed out.** Signed-in answers are personalised by history, memory and location. Use a private or incognito window, signed out of ChatGPT, Google and Microsoft (a temporary chat is the minimum), and record in the log how each run was done. Ask from the market you sell in where you can.
+
+**Claude can run these for the user** if it can control a browser (Claude in Chrome, or a built-in browser): open a private, signed-out session, type each question, and log the answer, position, other brands and cited sources, with a screenshot of each. Never use the user's signed-in accounts for this. Otherwise, give the user the list, the log sheet and the exact method, then help them read the results.
 
 ## Example question set (from the experiment)
 Long-tail:

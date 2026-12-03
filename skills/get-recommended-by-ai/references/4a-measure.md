@@ -11,7 +11,7 @@ A weekly check of the question set, plus a changelog with one dated line for eve
 Without a record you can't tell what worked. AI answers move around, search engines recrawl at their own pace, and wins can disappear. The log tells you why.
 
 ## How to do it
-1. **Same day each week**, rerun every question twice, exactly as in the baseline (1b): logged out, search on, typed, same wording. For local businesses, note where you were.
+1. **Same day each week**, rerun every question twice, exactly as in the baseline (1b): signed out in a private window, search on, typed, same wording. If Claude can control a browser, it can run these for you. For local businesses, note where you were.
 2. **Log each run** in the tracking sheet, including the sources cited.
 3. **Write a changelog line** for every change, however small: date, what changed, where.
 4. **Check the search tools:** indexed pages, last-crawl dates and impressions in Google Search Console and Bing Webmaster Tools; Bing's AI performance report for Copilot citations.

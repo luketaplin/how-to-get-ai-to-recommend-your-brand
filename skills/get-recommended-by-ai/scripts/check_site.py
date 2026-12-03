@@ -45,10 +45,10 @@ PROBE_UAS = {  # real-looking user agents, used only to see how the server respo
 
 
 # ---------------------------------------------------------------- fetching
-def get(url, ua=UA):
+def get(url, ua=UA, timeout=15):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": ua})
-        with urllib.request.urlopen(req, timeout=15) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, ""
@@ -150,6 +150,7 @@ class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.title, self.desc, self.canonical = "", None, None
+        self.canonicals = []
         self.jsonld, self.text, self._in = [], [], None
 
     def handle_starttag(self, tag, attrs):
@@ -159,7 +160,8 @@ class PageParser(HTMLParser):
         elif tag == "meta" and (a.get("name") or "").lower() == "description":
             self.desc = a.get("content", "")
         elif tag == "link" and (a.get("rel") or "").lower() == "canonical":
-            self.canonical = a.get("href")
+            self.canonical = self.canonical or a.get("href")
+            self.canonicals.append(a.get("href"))
         elif tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
             self._in = "jsonld"
         elif tag in ("script", "style", "noscript"):
@@ -226,6 +228,8 @@ def check_html(label, html, out):
     canon_bad = (not p.canonical) or ("[" in p.canonical)
     out.append(f"  {'WARN' if canon_bad else 'OK  '}  canonical: {p.canonical or 'missing'}"
                + (" (contains a placeholder)" if p.canonical and "[" in p.canonical else ""))
+    if len(set(p.canonicals)) > 1:
+        out.append(f"  FAIL  {len(p.canonicals)} canonical tags pointing to different pages: {', '.join(dict.fromkeys(p.canonicals))}. Search engines may index the wrong one or none")
     types, ratings = jsonld_types(p.jsonld)
     out.append(f"  {'OK  ' if types and 'INVALID JSON' not in types else 'WARN'}  structured data: {', '.join(types) if types else 'none found'}")
     visible_text = " ".join(p.text)
@@ -356,11 +360,10 @@ def main():
             if other:
                 hosts = list(dict.fromkeys(urlparse(u).netloc for u in other))
                 out.append(f"  WARN  {len(other)} links point to another domain ({', '.join(hosts[:4])}). Point them at your live site")
-            broken = []
-            for u in links[:30]:
-                st, _ = get(u)
-                if st is None or st >= 400:
-                    broken.append(f"{u} ({st})")
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=10) as pool:
+                results = list(pool.map(lambda u: (u, get(u, timeout=8)[0]), links[:30]))
+            broken = [f"{u} ({st})" for u, st in results if st is None or st >= 400]
             out.append(f"  {'WARN' if broken else 'OK  '}  links tested: {min(len(links), 30)}, broken: {len(broken)}"
                        + (f", e.g. {short_list(broken, 2)}" if broken else ""))
     else:

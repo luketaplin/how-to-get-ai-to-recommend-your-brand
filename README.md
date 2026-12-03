@@ -52,7 +52,7 @@ The single biggest lever for us was **3a**: a sourced dataset on GitHub got cite
 
 ## Use the Claude skill
 
-The skill turns the guide into a working session. Give Claude your brand and website, and it does a quick check first: can AI read your site, what's the real problem, what to do this week. Then it offers to take you through the steps one at a time, making the files as you go, or to put together the full pack at once. Along the way it finds your angle, writes your question set, audits your site (including where your own pages contradict each other), drafts question pages and site files, builds your dataset, and reads your weekly results. It also pushes back on fake reviews and undisclosed posts, and explains why they backfire.
+The skill turns the guide into a working session. Give Claude your brand and website, and it starts with a full audit: can AI read your site, where your own pages contradict each other, and what competitors and directories say about you. Then it lists what it can help with, lays out a two-week plan saying who does what, and offers to take you through it one step at a time, making the files as you go. If Claude can control a browser, it can also check what ChatGPT, Perplexity and Gemini say about you in a signed-out session. Along the way it finds your angle, writes your question set, audits your site (including where your own pages contradict each other), drafts question pages and site files, builds your dataset, and reads your weekly results. It also pushes back on fake reviews and undisclosed posts, and explains why they backfire.
 
 **Claude Code**
 ```bash

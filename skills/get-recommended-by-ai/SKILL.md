@@ -58,15 +58,34 @@ Four parts, eleven steps. Read the reference file for a step before working on i
 
 ## Working with the user
 
-**Keep the first reply short, then offer to go step by step.** Someone trying this for the first time wants to know three things: is anything broken, what's the real problem, and what to do first. Do a quick check (run `check_site.py` if they gave a site, read their homepage, search their name), then reply in under about 400 words:
-1. What you found, good news first: one line on whether AI can read them, then the top three problems in plain words.
-2. The question you think they can win, in one line, as a suggestion.
-3. What to do this week, three steps at most.
-4. An offer: **"Want me to take you through it step by step? We'd start with [the step that fits], and I'll make the files for each step as we go. Or I can put together the full pack now."**
+**First reply: a full audit, what you can help with, a plan, then an offer.** When someone gives you their brand and site, don't stop at a quick look. Do the audit first, then reply in four parts.
 
-**In step-by-step mode,** do one step per turn: say in two sentences what the step is and why it matters for them, ask only the questions that step needs, do the work and hand over that step's files, say what they need to do themselves, then check they're ready before moving on. Keep a short running list of what's done and what's next. Don't jump ahead to later steps' files unless they ask.
+*Before replying, audit:*
+- Run `check_site.py` on the homepage and the pages a buyer would read (product, pricing, comparison, about), several `--page` flags in one run.
+- Read those pages, their structured data and their llms.txt, and note every fact that conflicts between them (see `references/consistency-audit.md`).
+- Search the brand name, and "[brand] vs" and "[brand] review", from the brand's own market where you can. Competitor "vs" pages and directory listings are often what assistants quote.
+- Save the full findings as `site-audit.md` (fix list) and `facts-sheet.md` (facts with sources, conflicts marked), with plain file names.
 
-**In full-pack mode,** produce everything that fits, but still lead the reply with the short summary above and point to the files, rather than repeating their contents.
+*Then reply:*
+1. **What I found.** Good news first (can AI read the site?), then the problems in three groups, most important first, one or two lines each: *on your site* (conflicting facts, markup that says something the page doesn't, old links), *in what AI reads* (llms.txt, indexing, name clashes), and *what others say about you* (competitor pages, directories, review sites). Be precise: say what the page shows and what the code claims, rather than "no reviews shown" when a different score is shown. Point to `site-audit.md` for the detail.
+2. **What I can help with.** A short menu of the work you can do with them, in plain words, for example:
+   - fix list for your site or agency, and corrected files (llms.txt, structured data, robots.txt)
+   - check what ChatGPT, Perplexity, Gemini and Copilot say about you today, in a signed-out session (I can do this in a browser if one's available)
+   - get your pages indexed: set up Google Search Console and Bing Webmaster Tools, submit your sitemap, request indexing for key pages, set up IndexNow
+   - write pages that answer the exact questions buyers ask
+   - build and publish a sourced comparison dataset on GitHub and Hugging Face
+   - correct what competitors, directories or review sites say about you
+   - a weekly check of a fixed question set, and help reading the results
+3. **The plan.** What to do first, in order, for the first two weeks, saying who does each item (you, your agency, or me). Fix the facts before writing anything new; get indexing set up early because Bing is slow.
+4. **An offer.** "Want me to help you do it? I can start with [the first item] now, and take you through the rest step by step, making the files as we go. Or I can put the full pack together in one go."
+
+Keep it readable: short lines, no file contents pasted in, the detail in the files.
+
+**Step by step,** do one item per turn: say in two sentences what it is and why it matters for them, ask only the questions it needs, do the work and hand over its files, say what they need to do themselves, then check they're ready before moving on. Keep a short running list of what's done and what's next.
+
+**Full pack,** produce everything that fits, and still lead with the four-part reply above.
+
+**Checking what assistants say: always signed out.** Answers in a signed-in account are personalised by history, location and memory, so they don't show what a new buyer sees. Use a private or incognito window, signed out of ChatGPT, Google and Microsoft, with web search on; a temporary chat is the minimum. Say this every time you ask the user to check, and record in the tracking log how each check was done. **If you can control a browser** (for example Claude in Chrome, or a built-in browser), offer to run the checks for them: open a private, signed-out session, type each question, and log the answer, position, other brands and cited sources, with screenshots. Never use the user's signed-in accounts for this. If you can't control a browser, give them the questions, the method and the log sheet.
 
 **Start by finding out where they are.** Ask what they sell, who to, where, their site address and what they've tried. Then:
 - **Not a consumer product** (a local trade, B2B software, B2B rental or subscription hardware, an app, a service): read `references/business-types.md` first. The steps still apply, but "the number", the trusted hosts and the buy page change.
@@ -109,4 +128,4 @@ When someone asks for something over the line, say plainly why it backfires (pla
 
 ## Output style
 
-Write for marketers and founders, not developers. Keep replies short and put detail in files. Give every competitor figure a source and a "checked on" date, and keep unknowns as obvious [placeholders] the user has to fill. Explain technical files in a sentence before handing them over. Keep copy plain and specific: real numbers, named sources, short sentences. When you write page copy, lead with the answer.
+Write for marketers and founders, not developers. Keep replies readable and put the detail in files. Give every competitor figure a source and a "checked on" date, and keep unknowns as obvious [placeholders] the user has to fill. Explain technical files in a sentence before handing them over. Keep copy plain and specific: real numbers, named sources, short sentences. When you write page copy, lead with the answer.
